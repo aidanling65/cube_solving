@@ -102,7 +102,8 @@ def parse_algorithm(text, cube):
 
 
 
-def shuffle_cube(cube, n_moves=15, seed=0):
+def shuffle_cube(cube, n_moves=15, seed=0, print_seq = False):
+
   move_list = ""
   random.seed(seed)
   for i in range(n_moves):
@@ -111,7 +112,8 @@ def shuffle_cube(cube, n_moves=15, seed=0):
     cube = core_moves[move](cube)
 
   move_list = simplify(move_list)
-  print(move_list)
+  if print_seq:
+    print(move_list)
   return cube
 
 EDGES = [(0,0,1), (0,1,0), (0,1,2), (0,2,1),
