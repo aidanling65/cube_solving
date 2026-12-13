@@ -106,11 +106,11 @@ def shuffle_cube(cube, n_moves=15, seed=0, print_seq = False):
 
   move_list = ""
   prev_move = "_"
-  random.seed(seed)
+  rng = random.seed(seed)
   for i in range(n_moves):
-    move = random.choice(list(core_moves.keys()))
+    move = rng.choice(list(core_moves.keys()))
     while move[0] == prev_move[0]:
-      move = random.choice(list(core_moves.keys()))
+      move = rng.choice(list(core_moves.keys()))
     move_list = move_list + move
     cube = core_moves[move](cube)
     prev_move = move
