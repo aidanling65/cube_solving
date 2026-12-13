@@ -50,14 +50,20 @@ def one_hot(state):
     return np.eye(6, dtype=np.float32)[state // 9].reshape(*state.shape[:-1], 324)
 
 def shuffle_cube(cube, seed, length, print_seq=False):
-    moves = ""
+    seq = []
     prev_move = "_"
+    names = list(MOVES)
+    rng = random.Random(seed)
     for i in range(length):
-        move = random.choice(MOVES)
+        move = rng.choice(names)
         while move[0] == prev_move[0]:
-            move = random.choice(MOVES)
-        moves += move
+            move = rng.choice(names)
+        seq.append(move)
         prev_move = move
-        
+
+    moves = " ".join(seq)
+    if print_seq:
+        print(moves)
+    
     return parse_algorithm(cube, moves)
     
