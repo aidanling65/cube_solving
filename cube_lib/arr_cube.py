@@ -1,4 +1,5 @@
 import numpy as np
+import random
 
 def create_cube():
     return np.arange(54)
@@ -52,9 +53,9 @@ def shuffle_cube(cube, seed, length, print_seq=False):
     moves = ""
     prev_move = "_"
     for i in range(length):
-        move = np.random.choice(MOVES)
+        move = random.choice(MOVES)
         while move[0] == prev_move[0]:
-            move = np.random.choice(MOVES)
+            move = random.choice(MOVES)
         moves += move
         prev_move = move
         
