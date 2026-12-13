@@ -1,4 +1,4 @@
-import nump as np
+import numpy as np
 
 def create_cube():
     return np.arange(54)
