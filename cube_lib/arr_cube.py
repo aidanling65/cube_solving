@@ -47,3 +47,16 @@ def parse_algorithm(state, sequence):
 
 def one_hot(state):
     return np.eye(6, dtype=np.float32)[state // 9].reshape(*state.shape[:-1], 324)
+
+def shuffle_cube(cube, seed, length, print_seq=False):
+    moves = ""
+    prev_move = "_"
+    for i in range(length):
+        move = np.random.choice(MOVES)
+        while move[0] == prev_move[0]:
+            move = np.random.choice(MOVES)
+        moves += move
+        prev_move = move
+        
+    return parse_algorithm(cube, moves)
+    
